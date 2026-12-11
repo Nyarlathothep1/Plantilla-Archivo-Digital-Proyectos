@@ -1,0 +1,17 @@
+{
+  "nombre_proyecto": "Nombre del Proyecto",
+  "logo": "logo.png",
+  "direccion": "Dirección completa del predio",
+  "numero_oficial": "Número oficial",
+  "superficie_predio_m2": 0,
+  "modelos_vivienda": [
+    {
+      "nombre": "Modelo 1",
+      "m2": 0
+    },
+    {
+      "nombre": "Modelo 2",
+      "m2": 0
+    }
+  ]
+}
