@@ -1,0 +1,53 @@
+name: Notificaciones de cambios
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detectar cambios y preparar mensaje
+        id: cambios
+        run: |
+          echo "Se detectaron cambios en el repositorio."
+          echo "Revisa el sitio: ${{ github.server_url }}/${{ github.repository }}"
+
+      - name: Enviar correo (ejemplo - configura secrets)
+        if: always()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "Actualización en proyecto ${{ github.repository }}"
+          to: ${{ secrets.EMAIL_TO }}
+          from: ${{ secrets.EMAIL_FROM }}
+          body: |
+            Se registró un cambio en el archivo digital del proyecto.
+            
+            Repositorio: ${{ github.repository }}
+            Commit: ${{ github.sha }}
+            Autor: ${{ github.actor }}
+            
+            Enlace al sitio: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+            
+            Este es un mensaje detallado. Revisa el tablero y documentos.
+
+      # WhatsApp requiere Twilio o servicio similar
+      # Ejemplo con Twilio (configura secrets TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, WHATSAPP_TO)
+      # - name: Enviar WhatsApp corto
+      #   uses: twilio-labs/actions-sms@v1
+      #   with:
+      #     fromPhoneNumber: ${{ secrets.TWILIO_FROM }}
+      #     toPhoneNumber: ${{ secrets.WHATSAPP_TO }}
+      #     message: "Actualización en proyecto. Revisa el enlace."
+      #   env:
+      #     TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+      #     TWILIO_API_KEY: ${{ secrets.TWILIO_API_KEY }}
+      #     TWILIO_API_SECRET: ${{ secrets.TWILIO_API_SECRET }}
