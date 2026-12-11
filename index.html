@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivo Digital - Proyecto</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    header { background: #1a3a5c; color: white; padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px; }
+    header img { max-height: 80px; }
+    section { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1, h2 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1a3a5c; color: white; }
+    .estatus-aprobado { color: green; font-weight: bold; }
+    .estatus-proceso { color: orange; }
+    .estatus-noiniciado { color: gray; }
+    button { background: #1a3a5c; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #2a5a8c; }
+    nav a { margin-right: 15px; color: #1a3a5c; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <img id="logo" src="" alt="Logo del proyecto" style="display:none;">
+    <div>
+      <h1 id="nombre-proyecto">Cargando...</h1>
+      <p id="direccion"></p>
+      <p id="numero-oficial"></p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#portada">Portada</a>
+    <a href="#tablero">Tablero</a>
+    <a href="#bitacora">Bitácora</a>
+    <a href="#documentos">Documentos</a>
+  </nav>
+
+  <section id="portada">
+    <h2>Datos del Proyecto</h2>
+    <p><strong>Superficie del predio:</strong> <span id="superficie"></span> m²</p>
+    <h3>Modelos de vivienda</h3>
+    <ul id="modelos"></ul>
+    <button onclick="descargarResumenPDF()">Descargar resumen PDF</button>
+  </section>
+
+  <section id="tablero">
+    <h2>Tablero de Seguimiento</h2>
+    <table id="tabla-tablero">
+      <thead>
+        <tr>
+          <th>Etapa</th>
+          <th>Dependencia</th>
+          <th>Estatus</th>
+          <th>Fecha inicio</th>
+          <th>Fecha compromiso</th>
+          <th>Responsable</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="bitacora">
+    <h2>Bitácora</h2>
+    <ul id="lista-bitacora"></ul>
+  </section>
+
+  <section id="documentos">
+    <h2>Documentos</h2>
+    <p>Los documentos se organizan en las carpetas del repositorio. Navega directamente en GitHub o descarga desde aquí cuando se agreguen enlaces.</p>
+    <ul>
+      <li><a href="00_Seguimiento/">00_Seguimiento</a></li>
+      <li><a href="01_Anteproyecto/">01_Anteproyecto</a></li>
+      <li><a href="02_Proyecto_Ejecutivo/">02_Proyecto_Ejecutivo</a></li>
+      <li><a href="03_Dictamenes_y_Oficios/">03_Dictamenes_y_Oficios</a></li>
+      <li><a href="04_Estudios_Tecnicos/">04_Estudios_Tecnicos</a></li>
+      <li><a href="05_Planos/">05_Planos</a></li>
+      <li><a href="06_Factibilidades/">06_Factibilidades</a></li>
+      <li><a href="07_Licencias_y_Autorizaciones/">07_Licencias_y_Autorizaciones</a></li>
+      <li><a href="08_Correspondencia/">08_Correspondencia</a></li>
+      <li><a href="09_Versiones_y_Respaldos/">09_Versiones_y_Respaldos</a></li>
+      <li><a href="10_Recepcion_Parcial/">10_Recepcion_Parcial</a></li>
+      <li><a href="11_Protocolizacion/">11_Protocolizacion</a></li>
+      <li><a href="12_Verificacion/">12_Verificacion</a></li>
+      <li><a href="13_Recepcion_Total/">13_Recepcion_Total</a></li>
+      <li><a href="14_Planos_JMAS/">14_Planos_JMAS</a></li>
+      <li><a href="15_Planos_CFE/">15_Planos_CFE</a></li>
+      <li><a href="16_Cambio_de_Uso_de_Suelo/">16_Cambio_de_Uso_de_Suelo</a></li>
+    </ul>
+  </section>
+
+  <script>
+    async function cargarDatos() {
+      try {
+        const datos = await fetch('datos_proyecto.json').then(r => r.json());
+        document.getElementById('nombre-proyecto').textContent = datos.nombre_proyecto;
+        document.getElementById('direccion').textContent = datos.direccion;
+        document.getElementById('numero-oficial').textContent = 'Número oficial: ' + datos.numero_oficial;
+        document.getElementById('superficie').textContent = datos.superficie_predio_m2.toLocaleString();
+        const modelosUl = document.getElementById('modelos');
+        datos.modelos_vivienda.forEach(m => {
+          const li = document.createElement('li');
+          li.textContent = `${m.nombre}: ${m.m2} m²`;
+          modelosUl.appendChild(li);
+        });
+        if (datos.logo) {
+          const logo = document.getElementById('logo');
+          logo.src = datos.logo;
+          logo.style.display = 'block';
+        }
+
+        const tablero = await fetch('tablero.json').then(r => r.json());
+        const tbody = document.querySelector('#tabla-tablero tbody');
+        tablero.actividades.forEach(act => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${act.etapa}</td>
+            <td>${act.dependencia}</td>
+            <td class="estatus-${act.estatus.toLowerCase().replace(' ', '')}">${act.estatus}</td>
+            <td>${act.fecha_inicio || '-'}</td>
+            <td>${act.fecha_compromiso || '-'}</td>
+            <td>${act.responsable || '-'}</td>
+            <td>${act.observaciones || '-'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const bitacora = await fetch('bitacora.json').then(r => r.json());
+        const lista = document.getElementById('lista-bitacora');
+        bitacora.entradas.forEach(ent => {
+          const li = document.createElement('li');
+          li.textContent = `${ent.fecha}: ${ent.descripcion}`;
+          lista.appendChild(li);
+        });
+      } catch (e) {
+        console.error(e);
+        document.body.innerHTML = '<p>Error al cargar datos. Verifica que los archivos JSON existan.</p>';
+      }
+    }
+
+    function descargarResumenPDF() {
+      window.print();
+    }
+
+    cargarDatos();
+  </script>
+</body>
+</html>
