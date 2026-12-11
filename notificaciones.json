@@ -1,0 +1,10 @@
+{
+  "lista_completa": {
+    "correos": ["correo1@ejemplo.com", "jefe@ejemplo.com"],
+    "whatsapp": ["+521XXXXXXXXXX"]
+  },
+  "lista_interna": {
+    "correos": ["correo1@ejemplo.com"],
+    "whatsapp": ["+521XXXXXXXXXX"]
+  }
+}
