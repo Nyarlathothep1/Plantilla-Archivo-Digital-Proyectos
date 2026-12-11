@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anteproyecto - Archivo Digital</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    header { background: #1a3a5c; color: white; padding: 20px; border-radius: 8px; }
+    section { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; }
+    a { color: #1a3a5c; }
+    .estatus { font-weight: bold; padding: 4px 8px; border-radius: 4px; }
+    .estatus-No.iniciado { background: #eee; color: #666; }
+    .estatus-En.proceso { background: #fff3cd; color: #856404; }
+    .estatus-Aprobado { background: #d4edda; color: #155724; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo-fase">Cargando fase...</h1>
+    <p><a href="../">← Volver al inicio del proyecto</a></p>
+  </header>
+
+  <section>
+    <h2>Resumen de la fase</h2>
+    <p><strong>Estatus:</strong> <span id="estatus" class="estatus"></span></p>
+    <p id="resumen"></p>
+    <p><strong>Observaciones:</strong> <span id="observaciones"></span></p>
+  </section>
+
+  <section>
+    <h2>Documentos de esta fase</h2>
+    <p>Los archivos se suben directamente a esta carpeta o a sus subcarpetas.</p>
+    <p><a href="./">Ver archivos en GitHub</a></p>
+  </section>
+
+  <script>
+    async function cargarFase() {
+      const codigo = window.location.pathname.split('/').filter(Boolean).pop() || '01_Anteproyecto';
+      try {
+        const data = await fetch('../fases.json').then(r => r.json());
+        const fase = data.fases.find(f => f.codigo === codigo) || data.fases[1];
+        document.getElementById('titulo-fase').textContent = fase.nombre;
+        document.getElementById('estatus').textContent = fase.estatus;
+        document.getElementById('estatus').className = 'estatus estatus-' + fase.estatus.replace(' ', '.');
+        document.getElementById('resumen').textContent = fase.resumen;
+        document.getElementById('observaciones').textContent = fase.observaciones || 'Sin observaciones';
+        document.title = fase.nombre + ' - Archivo Digital';
+      } catch (e) {
+        document.body.innerHTML = '<p>Error al cargar el resumen de la fase.</p><p><a href="../">Volver</a></p>';
+      }
+    }
+    cargarFase();
+  </script>
+</body>
+</html>
