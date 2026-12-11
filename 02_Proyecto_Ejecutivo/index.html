@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Proyecto Ejecutivo</title><style>body{font-family:Arial,sans-serif;margin:20px;background:#f5f5f5}header{background:#1a3a5c;color:white;padding:20px;border-radius:8px}section{background:white;margin:20px 0;padding:20px;border-radius:8px}a{color:#1a3a5c}</style></head>
+<body>
+<header><h1 id="titulo-fase">Cargando...</h1><p><a href="../">← Volver</a></p></header>
+<section><h2>Resumen</h2><p><strong>Estatus:</strong> <span id="estatus"></span></p><p id="resumen"></p><p><strong>Observaciones:</strong> <span id="observaciones"></span></p></section>
+<section><p><a href="./">Ver documentos de la fase</a></p></section>
+<script>async function c(){const cod=location.pathname.split('/').filter(Boolean).pop();const d=await fetch('../fases.json').then(r=>r.json());const f=d.fases.find(x=>x.codigo===cod)||{};document.getElementById('titulo-fase').textContent=f.nombre||cod;document.getElementById('estatus').textContent=f.estatus||'-';document.getElementById('resumen').textContent=f.resumen||'';document.getElementById('observaciones').textContent=f.observaciones||'Sin observaciones';}c();</script>
+</body></html>
