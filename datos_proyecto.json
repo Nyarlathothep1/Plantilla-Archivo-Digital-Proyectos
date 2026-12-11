@@ -1,20 +1,20 @@
 {
-  "nombre_proyecto": "Predio 7.2 Hectareas",
+  "nombre_proyecto": "Predio 7.2 hectareas",
   "logo": "logo.png",
-  "direccion": "Av. Fundadores",
-  "numero_oficial": "SIN",
-  "superficie_predio_m2": 0,
+  "direccion": "Avenida Fundadores",
+  "numero_oficial": "1239",
+  "superficie_predio_m2": 72000,
   "modelos_vivienda": [
     {
-      "nombre": "SIENNA",
+      "nombre": "Sienna 3R",
       "m2": 70.29
     },
     {
-      "nombre": "OPALO",
+      "nombre": "Ópalo",
       "m2": 72
-    }
-     {
-      "nombre": "RUBI",
+    },
+    {
+      "nombre": "Rubí",
       "m2": 72
     }
   ]
