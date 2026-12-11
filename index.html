@@ -20,6 +20,7 @@
     button:hover { background: #2a5a8c; }
     nav a { margin-right: 15px; color: #1a3a5c; text-decoration: none; }
     nav a:hover { text-decoration: underline; }
+    .fase-link { display: block; padding: 8px 0; font-size: 1.05em; }
   </style>
 </head>
 <body>
@@ -36,7 +37,7 @@
     <a href="#portada">Portada</a>
     <a href="#tablero">Tablero</a>
     <a href="#bitacora">Bitácora</a>
-    <a href="#documentos">Documentos</a>
+    <a href="#fases">Fases del proyecto</a>
   </nav>
 
   <section id="portada">
@@ -70,28 +71,10 @@
     <ul id="lista-bitacora"></ul>
   </section>
 
-  <section id="documentos">
-    <h2>Documentos</h2>
-    <p>Los documentos se organizan en las carpetas del repositorio. Navega directamente en GitHub o descarga desde aquí cuando se agreguen enlaces.</p>
-    <ul>
-      <li><a href="00_Seguimiento/">00_Seguimiento</a></li>
-      <li><a href="01_Anteproyecto/">01_Anteproyecto</a></li>
-      <li><a href="02_Proyecto_Ejecutivo/">02_Proyecto_Ejecutivo</a></li>
-      <li><a href="03_Dictamenes_y_Oficios/">03_Dictamenes_y_Oficios</a></li>
-      <li><a href="04_Estudios_Tecnicos/">04_Estudios_Tecnicos</a></li>
-      <li><a href="05_Planos/">05_Planos</a></li>
-      <li><a href="06_Factibilidades/">06_Factibilidades</a></li>
-      <li><a href="07_Licencias_y_Autorizaciones/">07_Licencias_y_Autorizaciones</a></li>
-      <li><a href="08_Correspondencia/">08_Correspondencia</a></li>
-      <li><a href="09_Versiones_y_Respaldos/">09_Versiones_y_Respaldos</a></li>
-      <li><a href="10_Recepcion_Parcial/">10_Recepcion_Parcial</a></li>
-      <li><a href="11_Protocolizacion/">11_Protocolizacion</a></li>
-      <li><a href="12_Verificacion/">12_Verificacion</a></li>
-      <li><a href="13_Recepcion_Total/">13_Recepcion_Total</a></li>
-      <li><a href="14_Planos_JMAS/">14_Planos_JMAS</a></li>
-      <li><a href="15_Planos_CFE/">15_Planos_CFE</a></li>
-      <li><a href="16_Cambio_de_Uso_de_Suelo/">16_Cambio_de_Uso_de_Suelo</a></li>
-    </ul>
+  <section id="fases">
+    <h2>Fases del Proyecto</h2>
+    <p>Cada fase tiene su propia página de resumen. Dentro de cada carpeta puedes crear subcarpetas y subir documentos.</p>
+    <div id="lista-fases"></div>
   </section>
 
   <script>
@@ -121,7 +104,7 @@
           tr.innerHTML = `
             <td>${act.etapa}</td>
             <td>${act.dependencia}</td>
-            <td class="estatus-${act.estatus.toLowerCase().replace(' ', '')}">${act.estatus}</td>
+            <td class="estatus-${act.estatus.toLowerCase().replace(/\s/g, '')}">${act.estatus}</td>
             <td>${act.fecha_inicio || '-'}</td>
             <td>${act.fecha_compromiso || '-'}</td>
             <td>${act.responsable || '-'}</td>
@@ -137,9 +120,19 @@
           li.textContent = `${ent.fecha}: ${ent.descripcion}`;
           lista.appendChild(li);
         });
+
+        const fases = await fetch('fases.json').then(r => r.json());
+        const cont = document.getElementById('lista-fases');
+        fases.fases.forEach(f => {
+          const a = document.createElement('a');
+          a.href = f.codigo + '/';
+          a.className = 'fase-link';
+          a.textContent = f.codigo + ' — ' + f.nombre + ' (' + f.estatus + ')';
+          cont.appendChild(a);
+        });
       } catch (e) {
         console.error(e);
-        document.body.innerHTML = '<p>Error al cargar datos. Verifica que los archivos JSON existan.</p>';
+        document.body.innerHTML = '<p>Error al cargar datos. Verifica que los archivos JSON existan. Recarga con Ctrl+F5.</p>';
       }
     }
 
