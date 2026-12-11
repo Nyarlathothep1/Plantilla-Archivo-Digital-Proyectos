@@ -1,0 +1,14 @@
+{
+  "actividades": [
+    {
+      "etapa": "01_Anteproyecto",
+      "dependencia": "DGDU",
+      "estatus": "No iniciado",
+      "fecha_inicio": "",
+      "fecha_compromiso": "",
+      "ultima_actualizacion": "",
+      "responsable": "",
+      "observaciones": ""
+    }
+  ]
+}
