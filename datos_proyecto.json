@@ -1,17 +1,21 @@
 {
-  "nombre_proyecto": "Nombre del Proyecto",
+  "nombre_proyecto": "Predio 7.2 Hectareas",
   "logo": "logo.png",
-  "direccion": "Dirección completa del predio",
-  "numero_oficial": "Número oficial",
+  "direccion": "Av. Fundadores",
+  "numero_oficial": "SIN",
   "superficie_predio_m2": 0,
   "modelos_vivienda": [
     {
-      "nombre": "Modelo 1",
-      "m2": 0
+      "nombre": "SIENNA",
+      "m2": 70.29
     },
     {
-      "nombre": "Modelo 2",
-      "m2": 0
+      "nombre": "OPALO",
+      "m2": 72
+    }
+     {
+      "nombre": "RUBI",
+      "m2": 72
     }
   ]
 }
