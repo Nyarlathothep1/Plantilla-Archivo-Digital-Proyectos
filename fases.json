@@ -1,0 +1,140 @@
+{
+  "fases": [
+    {
+      "codigo": "00_Seguimiento",
+      "nombre": "Seguimiento",
+      "resumen": "Tablero general, cronograma y bitácora del proyecto.",
+      "estatus": "En proceso",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "01_Anteproyecto",
+      "nombre": "Anteproyecto",
+      "resumen": "Documentación y dictámenes del anteproyecto.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "02_Proyecto_Ejecutivo",
+      "nombre": "Proyecto Ejecutivo",
+      "resumen": "Proyecto ejecutivo y revisiones.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "03_Dictamenes_y_Oficios",
+      "nombre": "Dictámenes y Oficios",
+      "resumen": "Oficios, dictámenes y respuestas de dependencias.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "04_Estudios_Tecnicos",
+      "nombre": "Estudios Técnicos",
+      "resumen": "Estudios de mecánica de suelos, hidrológico, impacto vial, etc.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "05_Planos",
+      "nombre": "Planos",
+      "resumen": "Planos arquitectónicos, estructurales y de instalaciones.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "06_Factibilidades",
+      "nombre": "Factibilidades",
+      "resumen": "Factibilidades de JMAS, CFE y otras dependencias.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "07_Licencias_y_Autorizaciones",
+      "nombre": "Licencias y Autorizaciones",
+      "resumen": "Licencias de construcción y autorizaciones.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "08_Correspondencia",
+      "nombre": "Correspondencia",
+      "resumen": "Oficios y comunicados enviados y recibidos.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "09_Versiones_y_Respaldos",
+      "nombre": "Versiones y Respaldos",
+      "resumen": "Versiones anteriores de documentos y respaldos.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "10_Recepcion_Parcial",
+      "nombre": "Recepción Parcial",
+      "resumen": "Documentos de recepción parcial de obras.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "11_Protocolizacion",
+      "nombre": "Protocolización",
+      "resumen": "Documentos de protocolización del condominio.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "12_Verificacion",
+      "nombre": "Verificación",
+      "resumen": "Verificaciones y supervisiones.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "13_Recepcion_Total",
+      "nombre": "Recepción Total",
+      "resumen": "Recepción total de obras y cierre.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "14_Planos_JMAS",
+      "nombre": "Planos JMAS",
+      "resumen": "Planos y documentos específicos de JMAS.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "15_Planos_CFE",
+      "nombre": "Planos CFE",
+      "resumen": "Planos y documentos específicos de CFE.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    },
+    {
+      "codigo": "16_Cambio_de_Uso_de_Suelo",
+      "nombre": "Cambio de Uso de Suelo",
+      "resumen": "Trámites de cambio o homologación de uso de suelo.",
+      "estatus": "No iniciado",
+      "documentos_clave": [],
+      "observaciones": ""
+    }
+  ]
+}
