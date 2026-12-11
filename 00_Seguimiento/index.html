@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Seguimiento - Archivo Digital</title>
+  <style>body{font-family:Arial,sans-serif;margin:20px;background:#f5f5f5}header{background:#1a3a5c;color:white;padding:20px;border-radius:8px}section{background:white;margin:20px 0;padding:20px;border-radius:8px}a{color:#1a3a5c}</style>
+</head>
+<body>
+  <header><h1 id="titulo-fase">Cargando...</h1><p><a href="../">← Volver al inicio</a></p></header>
+  <section><h2>Resumen de la fase</h2><p><strong>Estatus:</strong> <span id="estatus"></span></p><p id="resumen"></p><p><strong>Observaciones:</strong> <span id="observaciones"></span></p></section>
+  <section><h2>Documentos</h2><p><a href="./">Ver archivos en esta carpeta</a></p></section>
+  <script>
+    async function cargar(){
+      const codigo=location.pathname.split('/').filter(Boolean).pop();
+      const data=await fetch('../fases.json').then(r=>r.json());
+      const fase=data.fases.find(f=>f.codigo===codigo)||{};
+      document.getElementById('titulo-fase').textContent=fase.nombre||codigo;
+      document.getElementById('estatus').textContent=fase.estatus||'-';
+      document.getElementById('resumen').textContent=fase.resumen||'';
+      document.getElementById('observaciones').textContent=fase.observaciones||'Sin observaciones';
+    }
+    cargar();
+  </script>
+</body>
+</html>
